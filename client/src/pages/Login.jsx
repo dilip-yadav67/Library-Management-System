@@ -114,7 +114,7 @@ export default function Login({ mode }) {
           </label>
 
           {err && <div className="alert" role="alert">{err}</div>}
-          {slow && <div className="hint">Server start ho raha hai, 30-60 sec lag sakte hain…</div>}
+          {slow && <div className="hint">The server is starting, this may take 30–60 seconds…</div>}
 
           <button className="lh-submit" disabled={busy}>
             {busy ? 'Please wait…' : isSignup ? 'Sign up' : 'Log in'}
