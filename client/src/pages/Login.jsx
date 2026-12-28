@@ -1,16 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useAuth } from '../AuthContext.jsx';
 
-// Har browser ka apna demo account, taaki ek user ka demo data doosre ko na dikhe
-function getDemoAccount() {
-  const saved = localStorage.getItem('lp_demo');
-  if (saved) return JSON.parse(saved);
-  const id = Math.random().toString(36).slice(2, 10);
-  const account = { email: `demo_${id}@libraryhub.app`, password: `demo_${id}` };
-  localStorage.setItem('lp_demo', JSON.stringify(account));
-  return account;
-}
-
 // Login page ka CSS (responsive: mobile, tablet, laptop)
 const styles = `
 .lh-card, .lh-credit { zoom: 0.85; }
@@ -49,7 +39,7 @@ const styles = `
 `;
 
 export default function Login({ mode }) {
-  const { login, signup } = useAuth();
+  const { login, signup, demo } = useAuth();
   const [tab, setTab] = useState(mode === 'signup' ? 'signup' : 'login');
   const [form, setForm] = useState({ name: '', email: '', password: '' });
   const [err, setErr] = useState('');
@@ -86,14 +76,7 @@ export default function Login({ mode }) {
       : login(form.email, form.password)));
   };
 
-  const tryDemo = () => run(async () => {
-    const { email, password } = getDemoAccount();
-    try {
-      await login(email, password);
-    } catch {
-      await signup('Demo User', email, password); // pehli baar: account + demo data ban jaata hai
-    }
-  });
+  const viewDemo = () => run(demo);
 
   return (
     <main className="lh-page">
@@ -136,7 +119,7 @@ export default function Login({ mode }) {
           <button className="lh-submit" disabled={busy}>
             {busy ? 'Please wait…' : isSignup ? 'Sign up' : 'Log in'}
           </button>
-          <button type="button" className="lh-demo" onClick={tryDemo} disabled={busy}>Try demo</button>
+          <button type="button" className="lh-demo" onClick={viewDemo} disabled={busy}>Try demo</button>
         </form>
       </div>
 
