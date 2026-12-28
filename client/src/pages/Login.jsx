@@ -13,6 +13,7 @@ function getDemoAccount() {
 
 // Login page ka CSS (responsive: mobile, tablet, laptop)
 const styles = `
+.lh-card, .lh-credit { zoom: 0.85; }
 .lh-page { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 15px; padding: 16px; background: #0f172a; color: #cbd5e1; font-family: Arial, Helvetica, sans-serif; }
 .lh-card { width: 100%; max-width: 516px; background: #1e293b; border: 1px solid #334155; border-radius: 16px; overflow: hidden; }
 .lh-head { background: #4f46e5; padding: 16px 23px 12px; color: #fff; }
