@@ -7,6 +7,10 @@ module.exports = function auth(req, res, next) {
   try {
     const payload = jwt.verify(token, process.env.JWT_SECRET);
     req.uid = payload.id;
+    // Demo user sirf dekh sakta hai, koi bhi change nahi
+    if (payload.demo && !['GET', 'HEAD', 'OPTIONS'].includes(req.method)) {
+      return res.status(403).json({ message: 'Demo mode: changes ke liye Login ya Sign up karein' });
+    }
     next();
   } catch (e) {
     return res.status(401).json({ message: 'Session expired, please login again' });
