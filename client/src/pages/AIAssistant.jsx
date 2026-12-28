@@ -6,7 +6,7 @@ const SUGGEST = ['Which books are overdue?','What is the total fine amount?','Wh
 
 export default function AIAssistant() {
   const toast = useToast();
-  const [msgs, setMsgs] = useState([{ role: 'assistant', content: 'Namaste! 👋 Main aapki library ka data dekh kar jawab de sakta hoon — overdue, fine, popular books, stock, kuch bhi puchhiye.' }]);
+  const [msgs, setMsgs] = useState([{role: 'assistant', content: 'Hello! 👋 I can look at your library data and answer your questions. Ask me anything about overdue books, fines, popular books, stock, and more.' }]);
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
   const end = useRef(null);
