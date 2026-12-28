@@ -33,6 +33,7 @@ export function AuthProvider({ children }) {
     loading,
     login: (email, password) => authenticate('/auth/login', { email, password }),
     signup: (name, email, password) => authenticate('/auth/signup', { name, email, password }),
+    demo: () => authenticate('/auth/demo'),
     logout: () => { setToken(null); setUser(null); },
     setUser,
   };
